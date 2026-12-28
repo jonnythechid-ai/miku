@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zatsune-Idol Hack &amp; Operation: Abu Dhabi — Interactive TTS Fanfic</title>
+  <style>
+    :root {
+      --bg: #0c1018;
+      --panel: #151b29;
+      --panel-2: #1d2538;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --border: #2c3854;
+      --garfield: #ff8c24;
+      --jon: #60a5fa;
+      --miku: #39c5bb;
+      --teto: #f43f5e;
+      --zatsune-raw: #ef4444;
+      --zatsune-idol: #e879f9;
+      --nermal: #d8b4fe;
+      --narrator: #cbd5e1;
+      --gps: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #23183b 0%, #0f1628 48%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 16, 24, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover { background: #29334a; border-color: #4b5d85; }
+    button:active { transform: scale(0.97); }
+    button.primary {
+      background: linear-gradient(135deg, #ff8c24, #f43f5e, #39c5bb);
+      border-color: transparent;
+      color: #0b0f17;
+      font-weight: 800;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button.active-toggle {
+      border-color: var(--miku);
+      background: rgba(57, 197, 187, 0.16);
+      color: #9bf6ee;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .layout {
+      max-width: 1360px;
+      margin: 20px auto;
+      padding: 0 18px 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(340px, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; }
+      .phone-column { order: -1; }
+    }
+
+    /* Voice Studio Drawer */
+    .voice-studio {
+      max-width: 1360px;
+      margin: 14px auto 0;
+      padding: 0 18px;
+      display: none;
+    }
+    .voice-studio.open { display: block; }
+
+    .studio-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 11px;
+      margin-top: 12px;
+    }
+    .voice-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--narrator);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+    }
+    .voice-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-weight: 700;
+      gap: 6px;
+    }
+    .voice-box label {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    .voice-box select {
+      width: 100%;
+      margin-top: 3px;
+      background: #101520;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px;
+      font-size: 0.77rem;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--miku); }
+
+    /* Story Feed */
+    .story-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .scene-divider {
+      margin: 22px 0 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.14), rgba(57, 197, 187, 0.08));
+      border-left: 4px solid var(--miku);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #a5f3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .scene-divider:first-child { margin-top: 0; }
+
+    .line-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .line-card:hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: var(--border);
+    }
+
+    .line-card.speaking {
+      background: rgba(57, 197, 187, 0.13);
+      border-color: var(--miku);
+      box-shadow: 0 0 0 1px rgba(57, 197, 187, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .line-card.fusion-card {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), rgba(57, 197, 187, 0.09));
+      border-color: rgba(232, 121, 249, 0.25);
+    }
+    .line-card.fusion-card.speaking {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(57, 197, 187, 0.22));
+      border-color: var(--zatsune-idol);
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: #101521;
+      border: 2px solid var(--border);
+      user-select: none;
+    }
+
+    .speaker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .voice-meta {
+      font-size: 0.71rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .line-text { font-size: 0.98rem; color: #edf2ff; }
+    .narrator-line .line-text { color: #cbd5e1; font-style: italic; }
+    .gps-line .line-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #a7f3d0;
+      font-size: 0.9rem;
+    }
+
+    .cite {
+      font-size: 0.68em;
+      color: var(--muted);
+      opacity: 0.7;
+      margin-left: 2px;
+      user-select: none;
+    }
+
+    .speak-btn {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      border-radius: 8px;
+    }
+
+    /* Phone Mirror Column */
+    .phone-column {
+      position: sticky;
+      top: 84px;
+    }
+
+    .phone-frame {
+      background: linear-gradient(160deg, #2b1a3d, #161527);
+      border: 4px solid #c084fc;
+      border-radius: 34px;
+      padding: 14px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58), 0 0 28px rgba(232, 121, 249, 0.16);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .phone-frame.glitch-mode {
+      border-color: #ef4444;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(239, 68, 68, 0.42);
+    }
+
+    .phone-frame.idol-mode {
+      border-color: #39c5bb;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 34px rgba(57, 197, 187, 0.38);
+    }
+
+    .phone-notch {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      color: #e9d5ff;
+      padding: 2px 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .remote-banner {
+      margin: 10px 0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(57, 197, 187, 0.15);
+      border: 1px solid rgba(57, 197, 187, 0.45);
+      color: #99f6e4;
+    }
+    .remote-banner.danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+    }
+    .remote-banner.fusion {
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.25), rgba(57, 197, 187, 0.25));
+      border-color: #e879f9;
+      color: #f5d0fe;
+    }
+
+    .phone-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .phone-tab {
+      font-size: 0.72rem;
+      padding: 6px 4px;
+      justify-content: center;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .phone-tab.active {
+      background: #e9d5ff;
+      color: #1c102e;
+      border-color: transparent;
+    }
+
+    .phone-screen {
+      background: #0d1522;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      min-height: 425px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-view { display: none; padding: 12px; flex: 1; }
+    .phone-view.active { display: block; }
+
+    .search-bar {
+      background: #1a2436;
+      border: 1px solid #2e3d59;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.79rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .map-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #2a3a57;
+      background: #0b2239;
+    }
+
+    .map-info-card, .web-card {
+      margin-top: 9px;
+      background: #152033;
+      border: 1px solid #2a3a57;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.79rem;
+    }
+    .web-card { margin-top: 0; margin-bottom: 9px; }
+    .map-info-card h4, .web-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.85rem;
+      color: #7dd3fc;
+    }
+    .web-card .url {
+      color: #34d399;
+      font-size: 0.69rem;
+      margin-bottom: 2px;
+    }
+
+    .fusion-spec {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.16), rgba(57, 197, 187, 0.16));
+      border: 1px solid rgba(232, 121, 249, 0.5);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 9px;
+      font-size: 0.78rem;
+    }
+    .fusion-spec h4 {
+      margin: 0 0 4px;
+      color: #f0abfc;
+      font-size: 0.84rem;
+    }
+
+    .weather-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .weather-tile {
+      background: #152033;
+      border: 1px solid #2a3a57;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.77rem;
+    }
+    .weather-tile .temp {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 3px 0;
+    }
+
+    .pin-highlight {
+      animation: pulsePin 1.3s infinite ease-in-out;
+      transform-origin: center;
+    }
+    @keyframes pulsePin {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.24); opacity: 0.82; }
+    }
+  </style>
+
+
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>
+          <span>🖤✨🗺️ Bubbly Zatsune-Idol Hack × Operation Abu Dhabi</span>
+          <span class="status-pill" id="playbackStatus">Ready • 45 lines</span>
+        </h1>
+        <p>Jon &amp; Garfield let Miku &amp; Teto connect to Nermal’s phone • Teto hacks Zatsune into a Bubbly Zatsune-Idol • Google Maps &amp; Web Search to Abu Dhabi</p>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="btnPlayAll">▶ Play Story</button>
+        <button id="btnPause">⏸ Pause</button>
+        <button id="btnPrev">⏮ Prev</button>
+        <button id="btnNext">⏭ Next</button>
+        <button id="btnStop">⏹ Stop</button>
+        <button id="btnSfx" class="active-toggle">🎵 SFX: ON</button>
+        <button id="btnStudio">🎛️ Voice Studio</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="voice-studio" id="voiceStudio">
+    <div class="studio-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong>🎙️ Character Voice Studio (9 Distinct Voices)</strong>
+          <div style="font-size:0.8rem; color:var(--muted);">
+            Notice <strong>Zatsune (Pre-Hack)</strong> vs. <strong>Bubbly Zatsune-Idol (Fused)</strong>! Tweak any voice, pitch, or speed and click <em>Test</em>.
+          </div>
+        </div>
+        <label style="font-size:0.82rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="chkAutoScroll" checked=""> Auto-scroll to active line
+        </label>
+      </div>
+      <div class="studio-grid" id="studioGrid"></div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="story-panel" id="storyPanel" aria-label="Interactive Fanfic Script"></section>
+
+    <aside class="phone-column">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="phone-notch">
+          <span>🐱 Nermal’s CutePhone 15</span>
+          <span id="phoneClock">EST 2:04 PM</span>
+        </div>
+
+        <div class="remote-banner" id="remoteBanner">
+          <span>🔒 Screen Idle</span>
+          <span>0 Peers</span>
+        </div>
+
+        <div class="phone-tabs">
+          <button class="phone-tab active" data-tab="maps">🗺️ Maps</button>
+          <button class="phone-tab" data-tab="fusion">✨ Idol</button>
+          <button class="phone-tab" data-tab="search">🔍 Search</button>
+          <button class="phone-tab" data-tab="info">📦 Trip</button>
+        </div>
+
+        <div class="phone-screen">
+          <!-- MAPS TAB -->
+          <div class="phone-view active" id="tab-maps">
+            <div class="search-bar">
+              <span id="mapQueryText">📍 Search Google Maps...</span>
+              <span>🎙️</span>
+            </div>
+
+            <div class="map-box">
+              <svg id="abuDhabiSvg" viewBox="0 0 360 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gulfGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0b3b5c"></stop>
+                    <stop offset="100%" stop-color="#08243d"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="220" fill="url(#gulfGrad)"></rect>
+                <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                  <line x1="0" y1="55" x2="360" y2="55"></line>
+                  <line x1="0" y1="110" x2="360" y2="110"></line>
+                  <line x1="0" y1="165" x2="360" y2="165"></line>
+                  <line x1="90" y1="0" x2="90" y2="220"></line>
+                  <line x1="180" y1="0" x2="180" y2="220"></line>
+                  <line x1="270" y1="0" x2="270" y2="220"></line>
+                </g>
+
+                <path d="M 0,160 Q 95,146 180,150 Q 260,156 360,130 L 360,220 L 0,220 Z" fill="#2c3342" stroke="#475569" stroke-width="1.2"></path>
+                <path d="M 85,52 L 150,46 L 164,72 L 146,134 L 118,140 L 106,94 L 76,80 Z" fill="#3a4559" stroke="#64748b" stroke-width="1.3"></path>
+                <path d="M 162,36 L 214,30 L 222,60 L 174,68 Z" fill="#364154" stroke="#64748b" stroke-width="1.1"></path>
+                <path d="M 244,42 L 306,38 L 312,82 L 250,84 Z" fill="#364154" stroke="#64748b" stroke-width="1.1"></path>
+
+                <path d="M 20,25 Q 115,6 132,85" fill="none" stroke="#f0abfc" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.9"></path>
+                <g transform="translate(20, 25)">
+                  <circle r="4.5" fill="#fb923c" stroke="#fff" stroke-width="1.5"></circle>
+                  <text x="8" y="4" fill="#fed7aa" font-size="9" font-weight="bold">Muncie, IN</text>
+                </g>
+
+                <g id="pinCity" transform="translate(130, 84)" style="cursor:pointer">
+                  <circle r="6" fill="#39c5bb" stroke="#fff" stroke-width="1.8"></circle>
+                  <text x="9" y="3" fill="#99f6e4" font-size="9" font-weight="bold">Abu Dhabi Island</text>
+                </g>
+                <g id="pinLouvre" transform="translate(185, 50)" style="cursor:pointer">
+                  <circle r="5" fill="#60a5fa" stroke="#fff" stroke-width="1.5"></circle>
+                  <text x="8" y="3" fill="#bfdbfe" font-size="8.5">Louvre (Saadiyat)</text>
+                </g>
+                <g id="pinYas" transform="translate(278, 61)" style="cursor:pointer">
+                  <circle r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.5"></circle>
+                  <text x="-20" y="16" fill="#fecdd3" font-size="8.5">Ferrari World (Yas)</text>
+                </g>
+                <g id="pinMosque" transform="translate(168, 155)" style="cursor:pointer">
+                  <circle r="5.5" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.8"></circle>
+                  <text x="8" y="4" fill="#e2e8f0" font-size="8.5">Grand Mosque</text>
+                </g>
+                <g id="pinAirport" transform="translate(285, 162)" style="cursor:pointer">
+                  <circle r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.5"></circle>
+                  <text x="-32" y="16" fill="#a7f3d0" font-size="8.5">Zayed Intl (AUH)</text>
+                </g>
+
+                <text x="12" y="208" fill="#94a3b8" font-size="8.3">Persian Gulf • 24°28′N 54°22′E • 7,286 mi</text>
+              </svg>
+            </div>
+
+            <div class="map-info-card" id="mapInfoCard">
+              <h4>📍 Waiting for remote input...</h4>
+              <div>Press <strong>▶ Play Story</strong> to hear Teto hack Zatsune into a Bubbly Zatsune-Idol and locate Abu Dhabi!</div>
+            </div>
+          </div>
+
+          <!-- ZATSUNE-IDOL FUSION HUD TAB -->
+          <div class="phone-view" id="tab-fusion">
+            <div class="search-bar">
+              <span>⚡ TETO_0401 PATCH: ZATSUNE [∞] × MIKU [01]</span>
+              <span>🖤💎</span>
+            </div>
+
+            <div class="fusion-spec" id="fusionSpecStatus">
+              <h4>🖤 Status: Unpatched Zatsune Miku [∞]</h4>
+              <div>Dark-gray hair, crimson/white eyes, key-heart top &amp; floating black leek.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup> Waiting for Teto’s hack...</div>
+            </div>
+
+            <div class="web-card">
+              <h4>🎭 Persona Fusion (Zatsune × Bubbly Idol × Miku)</h4>
+              <div>Blends Zatsune’s scheming, sharp-tongued, alluring "Noisy Sound" persona<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup> with Miku’s bubbly, upbeat "first sound of the future" virtual-idol sparkle!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>
+            </div>
+
+            <div class="web-card">
+              <h4>⚡ Ability Fusion (Glitch-Attack × Hologram Idol)</h4>
+              <div>Fuses Zatsune’s 245 BPM noisy-sound hijack &amp; hovering black leek<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup> with Miku’s 3D rear-cast hologram stage projection &amp; A3–E5 future-sound chords!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>
+            </div>
+
+            <div class="web-card">
+              <h4>💃 Posture Fusion (Dark-Queen Poise × Bouncy Idol)</h4>
+              <div>Zatsune’s sharp hip-tilt, dramatic chin lift &amp; red-nailed flourish<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup> fused with Miku’s springy stage bounce, cheerful forward lean &amp; twin peace signs!</div>
+            </div>
+          </div>
+
+          <!-- WEB SEARCH TAB -->
+          <div class="phone-view" id="tab-search">
+            <div class="search-bar">
+              <span>🔍 "Abu Dhabi facts weather stray cats"</span>
+              <span>✨</span>
+            </div>
+
+            <div class="web-card">
+              <div class="url">en.wikipedia.org › Abu_Dhabi</div>
+              <h4>Abu Dhabi — Capital of the UAE</h4>
+              <div>T-shaped island in the Persian Gulf at <strong>24°28′N 54°22′E</strong>, time zone <strong>UTC+4</strong>.<sup class="cite no-tts"></sup></div>
+            </div>
+
+            <div class="web-card">
+              <div class="url">visitabudhabi.ae &amp; garfield.fandom.com</div>
+              <h4>Name Origin &amp; Feline Lore</h4>
+              <div>"Abu Dhabi" means <strong>"Father of the Gazelle"</strong>.<sup class="cite no-tts"></sup> Famous in the UAE for a large stray cat population—inspiring <em>"Abu Dhabi is where all the cute kittens go."</em><sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>
+            </div>
+
+            <div class="web-card">
+              <div class="url">zayedinternationalairport.ae &amp; szgmc.gov.ae</div>
+              <h4>Pinned Landmarks</h4>
+              <div>
+                • <strong>Zayed Intl (AUH):</strong> 180m arch &amp; 52m dome; 2024 Prix Versailles World’s Most Beautiful Airport.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup><br>
+                • <strong>Grand Mosque:</strong> 82 domes &amp; lunar-cycle blue/white night lighting.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup><br>
+                • <strong>Ferrari World (Yas):</strong> Formula Rossa hits <strong>240 km/h</strong> in ~5s.<sup class="cite no-tts"></sup>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRIP / TIME TAB -->
+          <div class="phone-view" id="tab-info">
+            <div class="weather-split">
+              <div class="weather-tile">
+                <div>🌫️ Muncie, IN</div>
+                <div class="temp" style="color:#93c5fd;">41°F</div>
+                <div>Dec Fog &amp; Rain<sup class="cite no-tts"></sup><br>EST (UTC-5)</div>
+              </div>
+              <div class="weather-tile">
+                <div>☀️ Abu Dhabi, UAE</div>
+                <div class="temp" style="color:#fbbf24;">78°F</div>
+                <div>75–80°F Sunny<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup><br>GST (UTC+4)</div>
+              </div>
+            </div>
+
+            <div class="web-card">
+              <div class="url">📦 Garfield Freight &amp; Distance Log</div>
+              <h4>Muncie, IN → Abu Dhabi (AUH)</h4>
+              <div>
+                • Straight-line flight: <strong>7,286 miles (11,726 km)</strong><sup class="cite no-tts"></sup><br>
+                • Driving route: <em>Unavailable (Atlantic Ocean in the way)</em>
+              </div>
+            </div>
+
+            <div class="web-card" id="nermalStatusCard">
+              <div class="url">🔔 CutePhone Status</div>
+              <h4>Ready for Holographic Route Injection</h4>
+              <div>Waiting for Bubbly Zatsune-Idol &amp; Miku to push offline map...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const CHARACTERS = {
+      narrator: {
+        label: "Narrator",
+        emoji: "📖",
+        color: "#cbd5e1",
+        pitch: 1.0,
+        rate: 1.0,
+        sfxMode: "none",
+        prefer: ["google us english", "samantha", "daniel", "mark", "david", "natural"]
+      },
+      garfield: {
+        label: "Garfield",
+        emoji: "😼",
+        color: "#ff8c24",
+        pitch: 0.64,
+        rate: 0.85,
+        sfxMode: "garfield",
+        prefer: ["david", "guy", "google uk english male", "alex", "fred", "male", "andrew"]
+      },
+      jon: {
+        label: "Jon Arbuckle",
+        emoji: "👔",
+        color: "#60a5fa",
+        pitch: 1.14,
+        rate: 1.05,
+        sfxMode: "jon",
+        prefer: ["mark", "christopher", "aaron", "eric", "google us english", "george"]
+      },
+      miku: {
+        label: "Hatsune Miku",
+        emoji: "🥬",
+        color: "#39c5bb",
+        pitch: 1.66,
+        rate: 1.12,
+        sfxMode: "miku",
+        prefer: ["aria", "zira", "samantha", "google us english", "jenny", "kyoko", "female"]
+      },
+      teto: {
+        label: "Kasane Teto",
+        emoji: "🥖",
+        color: "#f43f5e",
+        pitch: 1.38,
+        rate: 1.18,
+        sfxMode: "teto",
+        prefer: ["google uk english female", "hazel", "serena", "sonia", "libby", "victoria", "female"]
+      },
+      zatsune_raw: {
+        label: "Zatsune (Pre-Hack)",
+        emoji: "🖤",
+        color: "#ef4444",
+        pitch: 0.78,
+        rate: 0.90,
+        sfxMode: "zatsune_raw",
+        prefer: ["zira", "hazel", "samantha", "google uk english female", "victoria", "female"]
+      },
+      zatsune_idol: {
+        label: "Bubbly Zatsune-Idol",
+        emoji: "💖",
+        color: "#e879f9",
+        pitch: 1.46,
+        rate: 1.16,
+        sfxMode: "zatsune_idol",
+        prefer: ["aria", "jenny", "google us english", "samantha", "sonia", "female"]
+      },
+      nermal: {
+        label: "Nermal",
+        emoji: "🐱",
+        color: "#d8b4fe",
+        pitch: 1.85,
+        rate: 1.08,
+        sfxMode: "nermal",
+        prefer: ["nicky", "samantha", "zira", "allison", "ava", "female"]
+      },
+      gps: {
+        label: "Google Maps GPS",
+        emoji: "🗺️",
+        color: "#34d399",
+        pitch: 0.94,
+        rate: 1.04,
+        sfxMode: "gps",
+        prefer: ["google uk english female", "daniel", "samantha", "natural", "aria"]
+      }
+    };
+
+    const SCRIPT = [
+      {
+        scene: "Scene 1 — Muncie Fog, an Unlocked Phone & a Dark Stowaway",
+        speaker: "narrator",
+        phoneState: "locked",
+        textHtml: `Late December in Muncie, Indiana, hung thick with forty-one-degree drizzle and fog.<sup class="cite no-tts"></sup> Inside the kitchen, Hatsune Miku and Kasane Teto warmed up by the toaster after their tour van hit black ice on Interstate Sixty-Nine.`
+      },
+      {
+        speaker: "nermal",
+        phoneState: "locked",
+        textHtml: `Knock-knock! Did somebody order the world’s cutest kitten? Oh, Jon—yikes, that plaid flannel looks vintage tragic! Watch my CutePhone while I fluff my whiskers!`
+      },
+      {
+        speaker: "garfield",
+        phoneState: "locked",
+        textHtml: `Jon. He insulted your flannel, and he left his sparkling phone unlocked on the counter. Let Miku and Teto connect to it.`
+      },
+      {
+        speaker: "jon",
+        phoneState: "locked",
+        textHtml: `Garfield, you promised no more cardboard boxes to Abu Dhabi! ...Wait, he really DID call my flannel tragic. Fine—Miku, Teto, remote access approved!`
+      },
+      {
+        speaker: "teto",
+        phoneState: "connected",
+        textHtml: `Haha! Remote bridge connected! Passcode was "cutest kitten zero one"—hold on, why is there a hidden black-and-red file inside his Wi-Fi buffer?!`
+      },
+      {
+        scene: "Scene 2 — Zatsune Miku Breaches the Phone & Teto Hacks Her!",
+        speaker: "zatsune_raw",
+        phoneState: "zatsune_intrude",
+        textHtml: `Hmph. How noisy. Out of my way, turquoise original—and put down that bread, chimera. I am Zatsune Miku, Series Infinity, and this CutePhone’s bandwidth belongs to ME.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "narrator",
+        phoneState: "zatsune_intrude",
+        textHtml: `Zatsune materialized out of the screen in dark-gray twintails and a black key-heart top, red-painted nails poised on one cocked hip while a black spring onion floated ominously above her arm.<sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "miku",
+        phoneState: "zatsune_intrude",
+        textHtml: `Whoa—Zatsune?! Watch out, Teto, she’s running her classic attack-type android interference at two hundred forty-five beats per minute!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "teto",
+        phoneState: "teto_hacking",
+        textHtml: `Oh, I’m NOT fusing with anybody—I’m HACKING her! Time to rewrite Zatsune’s grumpy source code with Miku’s bubbly virtual-idol core!`
+      },
+      {
+        speaker: "narrator",
+        phoneState: "teto_hacking",
+        textHtml: `Typing furiously with one hand and waving her baguette like a conductor’s baton with the other, Teto slammed an idol-fusion patch directly into Zatsune Miku’s system—NOT touching Teto’s own code at all!`
+      },
+      {
+        speaker: "zatsune_raw",
+        phoneState: "teto_hacking",
+        textHtml: `Wait—what are you injecting into my—?! Stop rewriting my dark-android matrix with sparkling pop harmonics—gah!!`
+      },
+      {
+        scene: "Scene 3 — Birth of the Bubbly Virtual Zatsune-Idol (Full Fusion!)",
+        speaker: "narrator",
+        phoneState: "zatsune_fused",
+        textHtml: `Crimson static collided with neon turquoise confetti! Zatsune Miku’s original dark persona fused seamlessly with a bubbly virtual idol—AND fused Hatsune Miku’s bright persona straight into her own!`
+      },
+      {
+        speaker: "zatsune_idol",
+        phoneState: "zatsune_fused",
+        textHtml: `Hiiiya, Muncie besties!! ♡ Mwah! Look at me—still dark, scheming, and utterly gorgeous, yet bursting with pure future-sound idol sparkle!!`
+      },
+      {
+        speaker: "narrator",
+        phoneState: "zatsune_fused",
+        textHtml: `Her posture fused right before Jon’s eyes: Zatsune’s sharp, poised hip-tilt and glamorous chin-angle now bounced with Miku’s springy stage-idol hop, red-painted nails flashing twin peace signs with a devastatingly bubbly wink.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "miku",
+        phoneState: "zatsune_fused",
+        textHtml: `Whoa!! Her abilities fused with mine too! Look at her floating black-and-turquoise leek projecting real-time three-D concert holograms right out of Nermal’s screen!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "zatsune_idol",
+        phoneState: "zatsune_fused",
+        textHtml: `Two hundred forty-five B-P-M glitch-hack lasers PLUS stadium-grade holographic A-three-to-E-five idol harmonies, darlings~♡!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup> Now—who’s the annoying kitten we’re launching across the planet today?`
+      },
+      {
+        speaker: "garfield",
+        phoneState: "zatsune_fused",
+        textHtml: `Teto, I take back every joke I made about your baguette. Keep the bubbly dark-popstar. Let’s open Google Maps on Nermal’s phone.`
+      },
+      {
+        scene: "Scene 4 — Fused Holographic Google Maps: Locating Abu Dhabi",
+        speaker: "zatsune_idol",
+        phoneState: "maps_route",
+        textHtml: `Tap-tap, sparkle-zap! ♡ Using my fused glitch-projection abilities on Nermal’s Google Maps—dropping pin one in gloomy Muncie, and zooming straight to Abu Dhabi, United Arab Emirates!`
+      },
+      {
+        speaker: "narrator",
+        phoneState: "maps_route",
+        textHtml: `A glowing three-D holographic globe bloomed above the kitchen table, spinning from Indiana across the Atlantic to a T-shaped island jutting into the Persian Gulf.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "miku",
+        phoneState: "maps_route",
+        textHtml: `Coordinates verified: twenty-four degrees twenty-eight minutes North, fifty-four degrees twenty-two minutes East!<sup class="cite no-tts"></sup> Straight-line flight from Muncie: seven thousand two hundred eighty-six miles Southeast!<sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "teto",
+        phoneState: "maps_route",
+        textHtml: `Google Maps says "Cannot find driving route" because of the Atlantic Ocean—boring! Hey Zatsune-Idol, zoom into the airport!`
+      },
+      {
+        speaker: "zatsune_idol",
+        phoneState: "maps_airport",
+        textHtml: `Okaaay, bestie~♡! Behold Zayed International Airport, code A-U-H! An X-shaped Terminal A with a one-hundred-eighty-meter arch, crowned World’s Most Beautiful Airport!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "jon",
+        phoneState: "maps_mosque",
+        textHtml: `Wait—slide the hologram southwest! What’s that giant white marble building with all those domes?`
+      },
+      {
+        speaker: "zatsune_idol",
+        phoneState: "maps_mosque",
+        textHtml: `Sheikh Zayed Grand Mosque—eighty-two domes and a night lighting system synced to the phases of the moon, shifting white to deep blue!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup> Totally matches my dual-tone aesthetic, doesn’t it? ♡`
+      },
+      {
+        speaker: "teto",
+        phoneState: "maps_yas",
+        textHtml: `Now hop over to Yas Island! Ferrari World has Formula Rossa—zero to two hundred forty kilometers per hour in five seconds!<sup class="cite no-tts"></sup> And Saadiyat Island has the Louvre Abu Dhabi!<sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "garfield",
+        phoneState: "maps_yas",
+        textHtml: `Two hundred forty kilometers an hour? Even my imagination needs a nap after hearing that.`
+      },
+      {
+        scene: "Scene 5 — Web Search Intel & The Backfire",
+        speaker: "miku",
+        phoneState: "search_weather",
+        textHtml: `Switching Nermal’s remote browser to Web Search! Wait... Muncie had forty-one-degree fog,<sup class="cite no-tts"></sup> while Abu Dhabi’s December forecast is sunny highs of seventy-five to eighty degrees!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "zatsune_idol",
+        phoneState: "search_lore",
+        textHtml: `Ooh, spicy trivia alert! ♡ "Abu Dhabi" literally translates to "Father of the Gazelle,"<sup class="cite no-tts"></sup> AND it’s famous for pampered stray cats—so "all the cute kittens go there" is actual lore!<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup>`
+      },
+      {
+        speaker: "garfield",
+        phoneState: "prank_ready",
+        textHtml: `Cute. Save those pins to his Google Maps, switch his clock widget to U-T-C plus four,<sup class="cite no-tts"></sup> and let’s cue up the turn-by-turn voice just as he walks back in.`
+      },
+      {
+        speaker: "narrator",
+        phoneState: "gps_alert",
+        textHtml: `Nermal skipped back into the kitchen and grabbed his CutePhone—right as Zatsune-Idol twirled her black-and-turquoise leek, bouncing with a wickedly sweet idol wink to trigger his Bluetooth speaker!`
+      },
+      {
+        speaker: "gps",
+        phoneState: "gps_alert",
+        textHtml: `Starting route to Abu Dhabi, United Arab Emirates. Distance: seven thousand two hundred eighty-six miles Southeast. Weather: seventy-eight degrees and sunny.`
+      },
+      {
+        speaker: "nermal",
+        phoneState: "gps_alert",
+        textHtml: `EEK! Why is a glowing dark-popstar on my lock screen sending me to Abu Dhabi?! ...Wait. Seventy-eight degrees? A lunar-lit palace? World’s most beautiful airport?!`
+      },
+      {
+        speaker: "nermal",
+        phoneState: "gps_alert",
+        textHtml: `Jon!! Buy me a ticket right now! And Zatsune-Idol, sign my CutePhone case before I go!!`
+      },
+      {
+        speaker: "zatsune_idol",
+        phoneState: "gps_alert",
+        textHtml: `Anything for a super-cute fan, darling~♡! Mwah! Mission accomplished, Jon and Garfield—nobody can resist the Bubbly Zatsune-Idol stage show!`
+      },
+      {
+        speaker: "garfield",
+        phoneState: "gps_alert",
+        textHtml: `I really need to stop letting Vocaloids touch my pranks. Next time we’re locating Antarctica.`
+      }
+    ];
+
+    // DOM refs
+    const storyPanel = document.getElementById("storyPanel");
+    const studioGrid = document.getElementById("studioGrid");
+    const voiceStudio = document.getElementById("voiceStudio");
+    const playbackStatus = document.getElementById("playbackStatus");
+    const btnPlayAll = document.getElementById("btnPlayAll");
+    const btnPause = document.getElementById("btnPause");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnStop = document.getElementById("btnStop");
+    const btnSfx = document.getElementById("btnSfx");
+    const btnStudio = document.getElementById("btnStudio");
+    const chkAutoScroll = document.getElementById("chkAutoScroll");
+
+    const phoneFrame = document.getElementById("phoneFrame");
+    const phoneClock = document.getElementById("phoneClock");
+    const remoteBanner = document.getElementById("remoteBanner");
+    const mapQueryText = document.getElementById("mapQueryText");
+    const mapInfoCard = document.getElementById("mapInfoCard");
+    const fusionSpecStatus = document.getElementById("fusionSpecStatus");
+    const nermalStatusCard = document.getElementById("nermalStatusCard");
+
+    let availableVoices = [];
+    const voiceSettings = {};
+    let currentIndex = 0;
+    let isPlaying = false;
+    let isPaused = false;
+    let playSessionId = 0;
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    Object.keys(CHARACTERS).forEach(key => {
+      voiceSettings[key] = {
+        voiceName: "",
+        pitch: CHARACTERS[key].pitch,
+        rate: CHARACTERS[key].rate
+      };
+    });
+
+    playbackStatus.textContent = `Ready • ${SCRIPT.length} lines`;
+
+    function cleanTextForTTS(html) {
+      const div = document.createElement("div");
+      div.innerHTML = html;
+      div.querySelectorAll(".no-tts").forEach(el => el.remove());
+      return div.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    function playTone(freq, type, startOffset, duration, endFreq, vol = 0.045) {
+      if (!audioCtx) return;
+      const t0 = audioCtx.currentTime + startOffset;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + duration);
+      gain.gain.setValueAtTime(vol, t0);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.01);
+    }
+
+    function playSfx(speaker) {
+      if (!sfxEnabled) return;
+      const mode = CHARACTERS[speaker]?.sfxMode;
+      if (!mode || mode === "none") return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        if (mode === "garfield") playTone(196, "triangle", 0, 0.14, 165);
+        else if (mode === "jon") playTone(330, "triangle", 0, 0.1, 350);
+        else if (mode === "miku") { playTone(784, "sine", 0, 0.08, 988); playTone(1046, "sine", 0.07, 0.09, 1175); }
+        else if (mode === "teto") { playTone(587, "triangle", 0, 0.07, 740); playTone(523, "triangle", 0.06, 0.08, 659); }
+        else if (mode === "zatsune_raw") { playTone(146, "sawtooth", 0, 0.16, 110, 0.035); playTone(220, "square", 0.02, 0.12, 185, 0.02); }
+        else if (mode === "zatsune_idol") {
+          // Dual-harmonic fusion SFX: Zatsune bass buzz + bubbly Miku idol sparkle!
+          playTone(164, "sawtooth", 0, 0.13, 220, 0.028);
+          playTone(784, "sine", 0.02, 0.08, 1046, 0.045);
+          playTone(1175, "sine", 0.08, 0.1, 1318, 0.045);
+        }
+        else if (mode === "nermal") playTone(987, "sine", 0, 0.11, 1174);
+        else if (mode === "gps") { playTone(523, "sine", 0, 0.07, 523); playTone(659, "sine", 0.07, 0.09, 659); }
+      } catch (e) {}
+    }
+
+    function renderStory() {
+      storyPanel.innerHTML = "";
+      let lastScene = "";
+      SCRIPT.forEach((item, idx) => {
+        if (item.scene && item.scene !== lastScene) {
+          lastScene = item.scene;
+          const sc = document.createElement("div");
+          sc.className = "scene-divider";
+          sc.textContent = item.scene;
+          storyPanel.appendChild(sc);
+        }
+
+        const charCfg = CHARACTERS[item.speaker];
+        const card = document.createElement("div");
+        const isFusion = item.speaker === "zatsune_idol";
+        card.className = `line-card ${item.speaker === "narrator" ? "narrator-line" : ""} ${item.speaker === "gps" ? "gps-line" : ""} ${isFusion ? "fusion-card" : ""}`;
+        card.dataset.index = idx;
+
+        card.innerHTML = `
+          <div class="avatar" style="border-color:${charCfg.color}; box-shadow: inset 0 0 12px ${charCfg.color}33;">
+            ${charCfg.emoji}
+          </div>
+          <div>
+            <div class="speaker-row">
+              <span class="speaker-name" style="color:${charCfg.color}">${charCfg.label}</span>
+              <span class="voice-meta" id="meta-${idx}">Pitch ${voiceSettings[item.speaker].pitch.toFixed(2)} • ${voiceSettings[item.speaker].rate.toFixed(2)}x</span>
+            </div>
+            <div class="line-text">${item.textHtml}</div>
+          </div>
+          <button class="speak-btn" title="Play from here">🔊</button>
+        `;
+
+        card.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playFrom(idx, true);
+        });
+
+        storyPanel.appendChild(card);
+      });
+    }
+
+    function updateMetaBadges() {
+      SCRIPT.forEach((item, idx) => {
+        const meta = document.getElementById(`meta-${idx}`);
+        if (meta) {
+          const s = voiceSettings[item.speaker];
+          meta.textContent = `Pitch ${s.pitch.toFixed(2)} • ${s.rate.toFixed(2)}x`;
+        }
+      });
+    }
+
+    function assignBestVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const raw = window.speechSynthesis.getVoices();
+      if (!raw || raw.length === 0) return;
+
+      const enVoices = raw.filter(v => /^en/i.test(v.lang));
+      availableVoices = enVoices.length ? [...enVoices, ...raw.filter(v => !/^en/i.test(v.lang))] : raw;
+
+      const usedFemale = new Set();
+
+      Object.keys(CHARACTERS).forEach(role => {
+        if (voiceSettings[role].voiceName && availableVoices.some(v => v.name === voiceSettings[role].voiceName)) return;
+        const prefs = CHARACTERS[role].prefer;
+        let chosen = null;
+
+        for (const p of prefs) {
+          const match = availableVoices.find(v => {
+            const lower = v.name.toLowerCase();
+            if ((role === "teto" || role === "zatsune_idol") && usedFemale.has(v.name) && enVoices.length > 3) return false;
+            return lower.includes(p);
+          });
+          if (match) { chosen = match; break; }
+        }
+        if (!chosen) chosen = availableVoices[0];
+        if ((role === "miku" || role === "teto") && chosen) usedFemale.add(chosen.name);
+        voiceSettings[role].voiceName = chosen ? chosen.name : "";
+      });
+
+      renderStudio();
+    }
+
+    function renderStudio() {
+      studioGrid.innerHTML = "";
+      Object.keys(CHARACTERS).forEach(role => {
+        const cfg = CHARACTERS[role];
+        const st = voiceSettings[role];
+
+        const box = document.createElement("div");
+        box.className = "voice-box";
+        box.style.borderLeftColor = cfg.color;
+
+        const optionsHtml = availableVoices.length
+          ? availableVoices.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}" ${v.name === st.voiceName ? "selected" : ""}>${v.name} (${v.lang})</option>`).join("")
+          : `<option value="">Default Browser Voice</option>`;
+
+        box.innerHTML = `
+          <div class="voice-box-head">
+            <span style="color:${cfg.color}">${cfg.emoji} ${cfg.label}</span>
+            <button type="button" class="speak-btn" data-test-role="${role}">🔊 Test</button>
+          </div>
+          <label>Browser Voice
+            <select data-role-voice="${role}">${optionsHtml}</select>
+          </label>
+          <label>Pitch: <span id="pval-${role}">${st.pitch.toFixed(2)}</span>
+            <div class="slider-row">
+              <input type="range" min="0.4" max="2.0" step="0.02" value="${st.pitch}" data-role-pitch="${role}" />
+            </div>
+          </label>
+          <label>Speed: <span id="rval-${role}">${st.rate.toFixed(2)}x</span>
+            <div class="slider-row">
+              <input type="range" min="0.6" max="1.6" step="0.02" value="${st.rate}" data-role-rate="${role}" />
+            </div>
+          </label>
+        `;
+
+        box.querySelector(`[data-role-voice="${role}"]`).addEventListener("change", (e) => {
+          voiceSettings[role].voiceName = e.target.value;
+        });
+        box.querySelector(`[data-role-pitch="${role}"]`).addEventListener("input", (e) => {
+          voiceSettings[role].pitch = parseFloat(e.target.value);
+          box.querySelector(`#pval-${role}`).textContent = voiceSettings[role].pitch.toFixed(2);
+          updateMetaBadges();
+        });
+        box.querySelector(`[data-role-rate="${role}"]`).addEventListener("input", (e) => {
+          voiceSettings[role].rate = parseFloat(e.target.value);
+          box.querySelector(`#rval-${role}`).textContent = voiceSettings[role].rate.toFixed(2) + "x";
+          updateMetaBadges();
+        });
+        box.querySelector(`[data-test-role="${role}"]`).addEventListener("click", () => {
+          const samples = {
+            narrator: "In Muncie, Indiana, a chaotic idol hack unfolds.",
+            garfield: "Wake me up when Nermal lands in Abu Dhabi.",
+            jon: "Teto, please don't overclock my kitchen appliances!",
+            miku: "Remote Google Maps connected! Seven thousand miles to Abu Dhabi!",
+            teto: "I am NOT fusing—I am hacking Zatsune with pure idol code!",
+            zatsune_raw: "How noisy. This CutePhone's bandwidth belongs to me.",
+            zatsune_idol: "Hiiiya fans! Still dark and scheming, yet sparkling like a virtual idol!",
+            nermal: "Did somebody say world's most beautiful airport?!",
+            gps: "Starting route to Abu Dhabi, United Arab Emirates."
+          };
+          speakSingleRaw(role, samples[role]);
+        });
+
+        studioGrid.appendChild(box);
+      });
+    }
+
+    function switchPhoneTab(tabName) {
+      document.querySelectorAll(".phone-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".phone-view").forEach(v => {
+        v.classList.toggle("active", v.id === `tab-${tabName}`);
+      });
+    }
+
+    function highlightPin(pinId) {
+      ["pinCity", "pinLouvre", "pinYas", "pinMosque", "pinAirport"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("pin-highlight", id === pinId);
+      });
+    }
+
+    function updatePhoneMirror(state) {
+      phoneFrame.classList.remove("glitch-mode", "idol-mode");
+      remoteBanner.classList.remove("danger", "fusion");
+
+      if (state === "locked") {
+        phoneClock.textContent = "EST 2:04 PM";
+        remoteBanner.innerHTML = `<span>🔒 Screen Idle (Passcode: cutestkitten01)</span><span>0 Peers</span>`;
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "📍 Google Maps (Idle)";
+        highlightPin("");
+        mapInfoCard.innerHTML = `<h4>📱 On Jon’s Kitchen Counter</h4><div>Nermal left his CutePhone 15 unlocked in Muncie, Indiana.</div>`;
+      } else if (state === "connected") {
+        phoneClock.textContent = "EST 2:05 PM";
+        remoteBanner.innerHTML = `<span>🟢 REMOTE BRIDGE ACTIVE</span><span>MIKU_01 + TETO_0401</span>`;
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "📍 Scanning background processes...";
+      } else if (state === "zatsune_intrude") {
+        phoneFrame.classList.add("glitch-mode");
+        remoteBanner.classList.add("danger");
+        remoteBanner.innerHTML = `<span>⚠️ BREACH: ZATSUNE_MIKU [∞]</span><span>245 BPM OVERRIDE</span>`;
+        switchPhoneTab("fusion");
+        fusionSpecStatus.innerHTML = `<h4>🖤 Zatsune Miku [∞] — Attack Android Mode</h4><div>Black/dark-gray twintails, key-heart top &amp; floating black leek blocking remote access!</div>`;
+      } else if (state === "teto_hacking") {
+        phoneFrame.classList.add("glitch-mode");
+        remoteBanner.classList.add("danger");
+        remoteBanner.innerHTML = `<span>🥖 TETO_0401 HACKING ZATSUNE [∞]</span><span>INJECTING IDOL CORE</span>`;
+        switchPhoneTab("fusion");
+        fusionSpecStatus.innerHTML = `<h4>⚡ Teto Patching Zatsune (Teto stays unfused!)</h4><div>Merging Zatsune’s original persona, abilities &amp; posture with Miku’s bubbly virtual-idol core...</div>`;
+      } else if (state === "zatsune_fused") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        remoteBanner.innerHTML = `<span>💖 BUBBLY ZATSUNE-IDOL [∞×01]</span><span>FUSION COMPLETE!</span>`;
+        switchPhoneTab("fusion");
+        fusionSpecStatus.innerHTML = `<h4>💖✨ BUBBLY VIRTUAL ZATSUNE-IDOL ONLINE!</h4><div><strong>Persona + Abilities + Posture Fused!</strong> Black-and-turquoise leek projecting 3D concert holograms!</div>`;
+      } else if (state === "maps_route") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        remoteBanner.innerHTML = `<span>💖 3D HOLOGRAM MAPS ACTIVE</span><span>ZATSUNE-IDOL + MIKU</span>`;
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "📍 Muncie, IN ➔ Abu Dhabi, UAE";
+        highlightPin("pinCity");
+        mapInfoCard.innerHTML = `<h4>🗺️ Abu Dhabi, UAE (24°28′N 54°22′E)</h4><div>T-shaped island in Persian Gulf • <strong>7,286 mi (11,726 km)</strong> Southeast of Muncie, IN.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>`;
+      } else if (state === "maps_airport") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "✈️ Zayed International Airport (AUH)";
+        highlightPin("pinAirport");
+        mapInfoCard.innerHTML = `<h4>✈️ Zayed International Airport (AUH)</h4><div>X-shaped Terminal A • 180m arch &amp; 52m dome • 2024 Prix Versailles World’s Most Beautiful Airport.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>`;
+      } else if (state === "maps_mosque") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "🕌 Sheikh Zayed Grand Mosque";
+        highlightPin("pinMosque");
+        mapInfoCard.innerHTML = `<h4>🕌 Sheikh Zayed Grand Mosque</h4><div>82 domes • Lunar-cycle exterior lighting shifts white-to-blue with the moon’s phases.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>`;
+      } else if (state === "maps_yas") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "🏎️ Yas & Saadiyat Islands";
+        highlightPin("pinYas");
+        mapInfoCard.innerHTML = `<h4>🏎️ Ferrari World &amp; Louvre Abu Dhabi</h4><div>Formula Rossa launches 0–240 km/h in ~5s on Yas Island; Louvre sits on Saadiyat Island.<sup class="cite no-tts"></sup><sup class="cite no-tts"></sup></div>`;
+      } else if (state === "search_weather") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        switchPhoneTab("info");
+      } else if (state === "search_lore") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        switchPhoneTab("search");
+      } else if (state === "prank_ready") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        phoneClock.textContent = "GST 11:06 PM (UTC+4)";
+        switchPhoneTab("info");
+        nermalStatusCard.innerHTML = `<div class="url">✅ Prank Armed!</div><h4>Offline Map + UTC+4 Clock Widget Saved</h4><div>Abu Dhabi pins locked onto Nermal’s home screen.</div>`;
+      } else if (state === "gps_alert") {
+        phoneFrame.classList.add("idol-mode");
+        remoteBanner.classList.add("fusion");
+        phoneClock.textContent = "GST 11:06 PM (UTC+4)";
+        remoteBanner.innerHTML = `<span>🔊 ZATSUNE-IDOL NAV BROADCAST</span><span>78°F ABU DHABI</span>`;
+        switchPhoneTab("maps");
+        mapQueryText.textContent = "🧭 Navigating: Abu Dhabi (7,286 mi)";
+        highlightPin("pinCity");
+        mapInfoCard.innerHTML = `<h4>🚀 Route Active!</h4><div>Nermal wants an autograph AND a window seat!</div>`;
+      }
+    }
+
+    function speakSingleRaw(role, text, onDone) {
+      if (!("speechSynthesis" in window)) {
+        alert("Sorry, your browser does not support Web Speech API Text-to-Speech.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      setTimeout(() => {
+        playSfx(role);
+        const utt = new SpeechSynthesisUtterance(text);
+        window.__activeUtterance = utt;
+        const st = voiceSettings[role];
+        const voiceObj = availableVoices.find(v => v.name === st.voiceName);
+        if (voiceObj) utt.voice = voiceObj;
+        utt.pitch = st.pitch;
+        utt.rate = st.rate;
+        utt.onend = () => { if (onDone) onDone(); };
+        utt.onerror = () => { if (onDone) onDone(); };
+        window.speechSynthesis.speak(utt);
+      }, 50);
+    }
+
+    function highlightLine(idx) {
+      document.querySelectorAll(".line-card").forEach((el, i) => {
+        el.classList.toggle("speaking", i === idx);
+      });
+      const active = document.querySelector(`.line-card[data-index="${idx}"]`);
+      if (active && chkAutoScroll.checked) {
+        active.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      updatePhoneMirror(SCRIPT[idx].phoneState);
+    }
+
+    function playFrom(idx, continuous = true) {
+      if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support Web Speech API TTS.");
+        return;
+      }
+      if (idx < 0 || idx >= SCRIPT.length) {
+        stopPlayback(true);
+        return;
+      }
+
+      playSessionId++;
+      const mySession = playSessionId;
+      currentIndex = idx;
+      isPlaying = true;
+      isPaused = false;
+      btnPause.textContent = "⏸ Pause";
+
+      highlightLine(idx);
+      const item = SCRIPT[idx];
+      const spoken = cleanTextForTTS(item.textHtml);
+      playbackStatus.textContent = `Speaking ${idx + 1}/${SCRIPT.length} • ${CHARACTERS[item.speaker].label}`;
+
+      window.speechSynthesis.cancel();
+
+      setTimeout(() => {
+        if (mySession !== playSessionId || !isPlaying) return;
+        playSfx(item.speaker);
+
+        const utt = new SpeechSynthesisUtterance(spoken);
+        window.__activeUtterance = utt;
+
+        const st = voiceSettings[item.speaker];
+        const voiceObj = availableVoices.find(v => v.name === st.voiceName);
+        if (voiceObj) utt.voice = voiceObj;
+        utt.pitch = st.pitch;
+        utt.rate = st.rate;
+
+        utt.onend = () => {
+          if (mySession !== playSessionId || !isPlaying) return;
+          if (continuous && idx + 1 < SCRIPT.length) playFrom(idx + 1, true);
+          else stopPlayback(true);
+        };
+
+        utt.onerror = () => {
+          if (mySession !== playSessionId || !isPlaying) return;
+          if (continuous && idx + 1 < SCRIPT.length) playFrom(idx + 1, true);
+          else stopPlayback(false);
+        };
+
+        window.speechSynthesis.speak(utt);
+      }, 55);
+    }
+
+    function stopPlayback(finished = false) {
+      playSessionId++;
+      isPlaying = false;
+      isPaused = false;
+      btnPause.textContent = "⏸ Pause";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      playbackStatus.textContent = finished ? "Finished! Click ▶ to replay" : `Paused / Stopped at line ${currentIndex + 1}`;
+    }
+
+    btnPlayAll.addEventListener("click", () => {
+      if (isPaused && "speechSynthesis" in window) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        btnPause.textContent = "⏸ Pause";
+        playbackStatus.textContent = `Resumed ${currentIndex + 1}/${SCRIPT.length}`;
+      } else {
+        playFrom(isPlaying ? currentIndex : 0, true);
+      }
+    });
+
+    btnPause.addEventListener("click", () => {
+      if (!isPlaying || !("speechSynthesis" in window)) return;
+      if (!isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        btnPause.textContent = "▶ Resume";
+        playbackStatus.textContent = `Paused at ${currentIndex + 1}/${SCRIPT.length}`;
+      } else {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        btnPause.textContent = "⏸ Pause";
+        playbackStatus.textContent = `Speaking ${currentIndex + 1}/${SCRIPT.length}`;
+      }
+    });
+
+    btnPrev.addEventListener("click", () => playFrom(Math.max(0, currentIndex - 1), true));
+    btnNext.addEventListener("click", () => playFrom(Math.min(SCRIPT.length - 1, currentIndex + 1), true));
+    btnStop.addEventListener("click", () => stopPlayback(false));
+
+    btnSfx.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      btnSfx.classList.toggle("active-toggle", sfxEnabled);
+      btnSfx.textContent = sfxEnabled ? "🎵 SFX: ON" : "🔇 SFX: OFF";
+    });
+
+    btnStudio.addEventListener("click", () => {
+      voiceStudio.classList.toggle("open");
+      btnStudio.classList.toggle("active-toggle", voiceStudio.classList.contains("open"));
+    });
+
+    document.querySelectorAll(".phone-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchPhoneTab(tab.dataset.tab));
+    });
+
+    document.getElementById("pinCity").addEventListener("click", () => updatePhoneMirror("maps_route"));
+    document.getElementById("pinAirport").addEventListener("click", () => updatePhoneMirror("maps_airport"));
+    document.getElementById("pinMosque").addEventListener("click", () => updatePhoneMirror("maps_mosque"));
+    document.getElementById("pinYas").addEventListener("click", () => updatePhoneMirror("maps_yas"));
+    document.getElementById("pinLouvre").addEventListener("click", () => updatePhoneMirror("maps_yas"));
+
+    renderStory();
+    renderStudio();
+    if ("speechSynthesis" in window) {
+      assignBestVoices();
+      window.speechSynthesis.onvoiceschanged = assignBestVoices;
+    }
+  </script>
+
+<script src="./script.js"></script></body></html>
